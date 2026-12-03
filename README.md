@@ -109,3 +109,8 @@ ip-10-0-255-66
 ```
 
 ### ![alt text](images/image.png)
+
+### Donot forget to destroy resources
+```
+terraform destroy --auto-approve
+```
