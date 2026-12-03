@@ -158,9 +158,9 @@ resource "aws_route_table" "frontend_private_rtb01" {
 }
 
 resource "aws_route" "route_for_private_rtb01" {
-  route_table_id            = aws_route_table.frontend_private_rtb01.id
-  destination_cidr_block    = "0.0.0.0/0"
-  nat_gateway_id = aws_nat_gateway.frontend_ngw.id
+  route_table_id         = aws_route_table.frontend_private_rtb01.id
+  destination_cidr_block = "0.0.0.0/0"
+  nat_gateway_id         = aws_nat_gateway.frontend_ngw.id
 }
 
 resource "aws_route_table_association" "frontend_private_subnet01_association" {
@@ -182,9 +182,9 @@ resource "aws_route_table" "frontend_private_rtb02" {
 }
 
 resource "aws_route" "route_for_private_rtb02" {
-  route_table_id            = aws_route_table.frontend_private_rtb02.id
-  destination_cidr_block    = "0.0.0.0/0"
-  nat_gateway_id = aws_nat_gateway.frontend_ngw.id
+  route_table_id         = aws_route_table.frontend_private_rtb02.id
+  destination_cidr_block = "0.0.0.0/0"
+  nat_gateway_id         = aws_nat_gateway.frontend_ngw.id
 }
 
 resource "aws_route_table_association" "frontend_private_subnet02_association" {
@@ -206,9 +206,9 @@ resource "aws_route_table" "frontend_private_rtb03" {
 }
 
 resource "aws_route" "route_for_private_rtb03" {
-  route_table_id            = aws_route_table.frontend_private_rtb03.id
-  destination_cidr_block    = "0.0.0.0/0"
-  nat_gateway_id = aws_nat_gateway.frontend_ngw.id
+  route_table_id         = aws_route_table.frontend_private_rtb03.id
+  destination_cidr_block = "0.0.0.0/0"
+  nat_gateway_id         = aws_nat_gateway.frontend_ngw.id
 }
 
 resource "aws_route_table_association" "frontend_private_subnet03_association" {

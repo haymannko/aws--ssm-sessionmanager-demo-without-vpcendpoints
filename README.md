@@ -13,35 +13,41 @@ sudo ln -s /usr/local/sessionmanagerplugin/bin/session-manager-plugin /usr/local
 ```
 rm -rf session-manager-plugin.pkg 
 ```
+### Drawing
+![alt text](<aws ssm sessionmanager(1).png>)
+
+```
+terraform ini
+terraform fmt
+terraform validate
+terraform plan
+terraform apply --auto-approve
+terraform state list
+```
 
 ### Terraform Outputs
 ```
 Outputs:
 
 instance_ids = {
-  "instance01" = "i-0dc8645c2ba4013ac"
-  "instance02" = "i-039a8df4d71a26720"
-  "instance03" = "i-063151766d16a25c1"
+  "instance01" = "i-070bd9e9715963788"
+  "instance02" = "i-0c190448541dcc0d9"
+  "instance03" = "i-0f1527b3adb2267c0"
 }
 session_manager_commands = {
-  "instance01" = "aws ssm start-session --target i-0dc8645c2ba4013ac"
-  "instance02" = "aws ssm start-session --target i-039a8df4d71a26720"
-  "instance03" = "aws ssm start-session --target i-063151766d16a25c1"
+  "instance01" = "aws ssm start-session --target i-070bd9e9715963788"
+  "instance02" = "aws ssm start-session --target i-0c190448541dcc0d9"
+  "instance03" = "aws ssm start-session --target i-0f1527b3adb2267c0"
 }
-session_manager_role_arn = "arn:aws:iam::xxxxxxxxxxxx:role/frontend-session-manager-role"
-vpc_endpoints = {
-  "ec2_messages" = "vpce-064833fed7c58f7ba"
-  "ssm" = "vpce-08e90114db5c3d06b"
-  "ssm_messages" = "vpce-0988a2e3115b3a49b"
-}
+session_manager_role_arn = "arn:aws:iam::730335566159:role/frontend-session-manager-role"
 ```
 
 ## To Connect to your private EC2 instances
 ### To connect to private instance 01
 ```
-$ aws ssm start-session --target i-0dc8645c2ba4013ac
+$ aws ssm start-session --target i-070bd9e9715963788
 
-Starting session with SessionId: sai@hellocloud.io-7u95alc4od36lkd9hi7rk4xku4
+Starting session with SessionId: dev-user-dktloer544pfpoy9dqrlupfr24
 $ ip addr
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
@@ -50,21 +56,19 @@ $ ip addr
     inet6 ::1/128 scope host noprefixroute 
        valid_lft forever preferred_lft forever
 2: enX0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9001 qdisc fq_codel state UP group default qlen 1000
-    link/ether 02:80:94:4d:b5:01 brd ff:ff:ff:ff:ff:ff
-    inet 10.0.253.25/24 metric 100 brd 10.0.253.255 scope global dynamic enX0
-       valid_lft 2616sec preferred_lft 2616sec
-    inet6 fe80::80:94ff:fe4d:b501/64 scope link 
+    link/ether 06:ff:e2:14:9a:c9 brd ff:ff:ff:ff:ff:ff
+    inet 10.0.253.148/24 metric 100 brd 10.0.253.255 scope global dynamic enX0
+       valid_lft 2965sec preferred_lft 2965sec
+    inet6 fe80::4ff:e2ff:fe14:9ac9/64 scope link 
        valid_lft forever preferred_lft forever
 $ hostname
-ip-10-0-253-25
+ip-10-0-253-148
 ```
 ### To connect to private instance 02
 ```
-$ aws ssm start-session --target i-039a8df4d71a26720
+$ aws ssm start-session --target i-0c190448541dcc0d9
 
-Starting session with SessionId: sai.linnthu@hashicorp.com-6fenrzlcba4qvag3ecg9gnipxi
-$ 
-$ 
+Starting session with SessionId: dev-user-8f8s4i4dbt5cvfiuxagz6ly4eu
 $ ip addr
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
@@ -73,9 +77,35 @@ $ ip addr
     inet6 ::1/128 scope host noprefixroute 
        valid_lft forever preferred_lft forever
 2: enX0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9001 qdisc fq_codel state UP group default qlen 1000
-    link/ether 06:09:dc:b6:8b:27 brd ff:ff:ff:ff:ff:ff
-    inet 10.0.254.248/24 metric 100 brd 10.0.254.255 scope global dynamic enX0
-       valid_lft 2494sec preferred_lft 2494sec
-    inet6 fe80::409:dcff:feb6:8b27/64 scope link 
+    link/ether 02:ff:c1:6e:57:65 brd ff:ff:ff:ff:ff:ff
+    inet 10.0.254.63/24 metric 100 brd 10.0.254.255 scope global dynamic enX0
+       valid_lft 2827sec preferred_lft 2827sec
+    inet6 fe80::ff:c1ff:fe6e:5765/64 scope link 
        valid_lft forever preferred_lft forever
+$ hostname
+ip-10-0-254-63
 ```
+
+### To connect to private instance 03
+```
+$ aws ssm start-session --target i-0f1527b3adb2267c0
+
+Starting session with SessionId: dev-user-8a33h75nhjy86soucl6t2pyzse
+$ ip addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host noprefixroute 
+       valid_lft forever preferred_lft forever
+2: enX0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9001 qdisc fq_codel state UP group default qlen 1000
+    link/ether 0a:ff:cc:95:28:c1 brd ff:ff:ff:ff:ff:ff
+    inet 10.0.255.66/24 metric 100 brd 10.0.255.255 scope global dynamic enX0
+       valid_lft 2514sec preferred_lft 2514sec
+    inet6 fe80::8ff:ccff:fe95:28c1/64 scope link 
+       valid_lft forever preferred_lft forever
+$ hostname
+ip-10-0-255-66
+```
+
+### ![alt text](image.png)
