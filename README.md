@@ -14,7 +14,7 @@ sudo ln -s /usr/local/sessionmanagerplugin/bin/session-manager-plugin /usr/local
 rm -rf session-manager-plugin.pkg 
 ```
 ### Drawing
-![alt text](<aws ssm sessionmanager(2).png>)
+![alt text](images/image-1.png)
 
 ```
 terraform ini
@@ -108,4 +108,4 @@ $ hostname
 ip-10-0-255-66
 ```
 
-### ![alt text](image.png)
+### ![alt text](images/image.png)
