@@ -14,7 +14,7 @@ sudo ln -s /usr/local/sessionmanagerplugin/bin/session-manager-plugin /usr/local
 rm -rf session-manager-plugin.pkg 
 ```
 ### Drawing
-![alt text](<aws ssm sessionmanager(1).png>)
+![alt text](<aws ssm sessionmanager(2).png>)
 
 ```
 terraform ini
